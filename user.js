@@ -21,6 +21,9 @@
  *   Many prefs below simply enforce Firefox's current default. They're kept so
  *   the behaviour stays the same if a future Firefox changes the default.
  *
+ * NOTE: keep each user_pref(...) on one line. Firefox's pref parser rejects
+ * trailing commas, so don't let a code formatter (e.g. Prettier) reflow this file.
+ *
  * LICENSE: MIT (see LICENSE)
  ******************************************************************************/
 
@@ -52,11 +55,33 @@ user_pref("browser.link.open_newwindow", 3);
 user_pref("browser.link.open_newwindow.restriction", 0);
 // Middle-clicking the + button doesn't search or open clipboard contents [A]
 user_pref("browser.tabs.searchclipboardfor.middleclick", false);
+// Bookmarks toolbar: "always", "never", or "newtab" (only on new tabs) [own]
+user_pref("browser.toolbars.bookmarks.visibility", "never");
+// Hide the Extensions (puzzle piece) button unless an extension needs attention [own]
+user_pref("extensions.unifiedExtensions.button.always_visible", false);
+// Picture-in-Picture: show the compact button on videos, without the
+// "Pop out this video" explanation [own]
+user_pref("media.videocontrols.picture-in-picture.video-toggle.has-used", true);
 // Remote debugging off. Needed (true) for the Browser Toolbox: set it in
 // about:config when needed; this file resets it to false on restart [A] [P]
 user_pref("devtools.debugger.remote-enabled", false);
 // If remote debugging is on, only accept connections from this machine [P]
 user_pref("devtools.debugger.force-local", true);
+
+// Base theme: Firefox's built-in Dark; colours are overridden in userChrome.css [own]
+user_pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
+
+/*** TABS & WINDOWS ***********************************************************/
+user_pref("_user.js.parrot", "TABS: failed here");
+
+// Closing the last tab leaves a blank tab instead of closing the window [own]
+user_pref("browser.tabs.closeWindowWithLastTab", false);
+// Ask before closing a window with several tabs open [own]
+user_pref("browser.tabs.warnOnClose", true);
+// Bookmarks open in a new tab [own]
+user_pref("browser.tabs.loadBookmarksInTabs", true);
+// Minimum tab width in pixels before the tab strip scrolls (default 76) [own]
+user_pref("browser.tabs.tabMinWidth", 50);
 
 /*** CONTAINERS ***************************************************************/
 user_pref("_user.js.parrot", "CONTAINERS: failed here");
@@ -95,14 +120,8 @@ user_pref("browser.pagethumbnails.capturing_disabled", true);
 
 // No extension or feature recommendations while browsing [P] [A]
 user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr", false);
-user_pref(
-  "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons",
-  false,
-);
-user_pref(
-  "browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features",
-  false,
-);
+user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
 // No Mozilla VPN promotions [P]
 user_pref("browser.vpn_promo.enabled", false);
 // Disable UITour, which lets Mozilla pages drive the browser UI [A] [P]
@@ -114,6 +133,16 @@ user_pref("extensions.pocket.enabled", false);
 user_pref("browser.shell.checkDefaultBrowser", false);
 // Hide the AI chatbot sidebar [B]
 user_pref("browser.ml.chat.enabled", false);
+// No welcome / onboarding screens on a new profile [B]
+user_pref("browser.aboutwelcome.enabled", false);
+// Hide "More from Mozilla" promotions in Settings [B]
+user_pref("browser.preferences.moreFromMozilla", false);
+// No Mozilla VPN or Focus promos in private windows [B]
+user_pref("browser.privatebrowsing.vpnpromourl", "");
+user_pref("browser.promo.focus.enabled", false);
+// Translations: no automatic pop-up on foreign-language pages; use the
+// translate icon in the address bar instead [own]
+user_pref("browser.translations.automaticallyPopup", false);
 
 /*** ADDRESS BAR & SEARCH *****************************************************/
 user_pref("_user.js.parrot", "ADDRESS BAR: failed here");
@@ -383,10 +412,7 @@ user_pref("browser.safebrowsing.phishing.enabled", true);
 // Don't send downloaded-file info to Google; local checks still run [A] [P]
 user_pref("browser.safebrowsing.downloads.remote.enabled", false);
 user_pref("browser.safebrowsing.downloads.remote.url", ""); // [A opt]
-user_pref(
-  "browser.safebrowsing.downloads.remote.block_potentially_unwanted",
-  false,
-); // [A opt]
+user_pref("browser.safebrowsing.downloads.remote.block_potentially_unwanted", false); // [A opt]
 user_pref("browser.safebrowsing.downloads.remote.block_uncommon", false); // [A opt]
 
 /*** EXTENSIONS & UPDATES *****************************************************/
