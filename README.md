@@ -1,4 +1,4 @@
-# khunz-fox
+# khnz-fox
 
 A Firefox setup that's private by default and looks the way I like: a monochrome dark theme with Firefox's new "Nova" design, tuned so it doesn't break the sites you use every day.
 
@@ -40,8 +40,8 @@ Tested on Firefox 162 on macOS. It should also work on Linux.
 
 1. **Download this repo:**
    ```bash
-   git clone https://github.com/khunz/khunz-fox.git
-   cd khunz-fox
+   git clone https://github.com/khunz/khnz-fox.git
+   cd khnz-fox
    ```
 2. **Review the personal settings.** The last section of `user.js`, *PERSONAL CHOICES*, is specific to my setup: it turns off Firefox's password manager, pins the region to the UK, and uses Quad9 for encrypted DNS. Edit or comment out anything that doesn't fit you.
 3. **Quit Firefox completely** (Cmd+Q on macOS).
@@ -102,7 +102,7 @@ CSS files are only read at startup: quit fully and relaunch to see changes.
 ## Updating
 
 ```bash
-cd khunz-fox
+cd khnz-fox
 git pull
 ```
 
@@ -119,7 +119,7 @@ Then quit Firefox and run `./install.sh` again. Your previous files are backed u
 ## Repo structure
 
 ```
-khunz-fox/
+khnz-fox/
 ├── user.js                  # settings, reapplied on every startup
 ├── chrome/
 │   ├── userChrome.css       # Firefox interface: colours, tab corners
