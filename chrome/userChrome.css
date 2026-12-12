@@ -1,0 +1,110 @@
+/******************************************************************************
+ * khunz-fox: userChrome.css
+ * https://github.com/khunz/khunz-fox
+ *
+ * Styles Firefox's own interface (tabs, toolbars, menus, panels).
+ * Read only at startup: quit fully (Cmd+Q) and relaunch after editing,
+ * or edit live in the Browser Toolbox's Style Editor.
+ * Requires toolkit.legacyUserProfileCustomizations.stylesheets = true (user.js).
+ *
+ * Base theme: Firefox's built-in Dark (set in user.js). Everything here
+ * overrides it. !important is needed because themes set these variables
+ * as inline styles on the root element, which would otherwise win.
+ *
+ * Written for Firefox's "Nova" design. If a rule stops working after an
+ * update, Firefox has probably renamed a variable: check it in the
+ * Browser Toolbox (Inspector > <html id="main-window"> > Rules).
+ *
+ * LICENSE: MIT (see LICENSE)
+ ******************************************************************************/
+
+
+/******************************************************************************
+ * COLOURS
+ * Monochrome dark palette following Material Design's dark theme guidance:
+ * #121212 base, lighter surfaces for higher elevation, text at 87% / 60%
+ * white. All text pairings meet WCAG AA contrast.
+ ******************************************************************************/
+
+/* Palette: change colours here */
+:root {
+  --mono-surface-0:  #121212; /* base (0dp)                      */
+  --mono-surface-1:  #1E1E1E; /* toolbar, active tab (1dp)       */
+  --mono-surface-4:  #272727; /* address bar, button hover (4dp) */
+  --mono-surface-6:  #2C2C2C; /* dividers (6dp)                  */
+  --mono-surface-8:  #2E2E2E; /* menus and panels (8dp)          */
+  --mono-pressed:    #353535; /* button pressed (10% overlay)    */
+  --mono-border:     #383838; /* panel borders (24dp)            */
+  --mono-highlight:  #474747; /* hovered menu item (12% overlay) */
+  --mono-tab-line:   #6C6C6C; /* active tab indicator            */
+  --mono-text-low:   #A0A0A0; /* medium-emphasis text (60%)      */
+  --mono-text:       #E0E0E0; /* high-emphasis text (87%)        */
+  --mono-attention:  #FFFFFF; /* attention icons                 */
+}
+
+/* Mapping: Firefox's variables -> palette */
+:root {
+  /* Window frame / tab strip */
+  --lwt-accent-color:                      var(--mono-surface-0) !important;
+  --lwt-accent-color-inactive:             var(--mono-surface-0) !important;
+  --lwt-text-color:                        var(--mono-text-low) !important; /* inactive tab text */
+
+  /* Active tab */
+  --tab-background-color-selected:         var(--mono-surface-1) !important;
+  --tab-text-color-selected:               var(--mono-text) !important;
+  --lwt-tab-line-color:                    var(--mono-tab-line) !important;
+  /* Nova draws the active tab line as a violet-to-orange gradient */
+  --tab-border-color-selected-leading:     var(--mono-tab-line) !important;
+  --tab-border-color-selected-trailing:    var(--mono-tab-line) !important;
+
+  /* Toolbar and buttons */
+  --toolbar-background-color:              var(--mono-surface-1) !important;
+  --toolbar-text-color:                    var(--mono-text) !important;
+  --toolbarbutton-icon-fill:               var(--mono-text) !important;
+  --toolbarbutton-icon-fill-attention:     var(--mono-attention) !important;
+  --toolbarbutton-background-color-hover:  var(--mono-surface-4) !important;
+  --toolbarbutton-background-color-active: var(--mono-pressed) !important;
+
+  /* Address bar */
+  --toolbar-field-background-color:        var(--mono-surface-4) !important;
+  --toolbar-field-text-color:              var(--mono-text) !important;
+  --toolbar-field-border-color:            var(--mono-surface-4) !important; /* invisible border: flat */
+  --toolbar-field-background-color-focus:  var(--mono-surface-4) !important;
+  --toolbar-field-text-color-focus:        var(--mono-text) !important;
+  --urlbarview-background-color-selected:  var(--mono-highlight) !important;
+  --urlbarview-text-color-selected:        var(--mono-text) !important;
+
+  /* Menus and panels (Nova names; panel- and popup- point at each other) */
+  --panel-background-color:                var(--mono-surface-8) !important;
+  --popup-background-color:                var(--mono-surface-8) !important;
+  --panel-text-color:                      var(--mono-text) !important;
+  --panel-border-color:                    var(--mono-border) !important;
+  --popup-border-color:                    var(--mono-border) !important;
+
+  /* Sidebar */
+  --sidebar-background-color:              var(--mono-surface-1) !important;
+  --sidebar-text-color:                    var(--mono-text) !important;
+  --sidebar-border-color:                  var(--mono-surface-6) !important;
+
+  /* Lines and the area behind pages */
+  --toolbarseparator-color:                var(--mono-surface-6) !important;
+  --chrome-content-separator-color:        var(--mono-surface-1) !important; /* blends toolbar into page */
+  --tabpanel-background-color:             var(--mono-surface-0) !important; /* no white flash on load */
+  --newtab-background-color:               var(--mono-surface-0) !important;
+
+  /* Nova accents. Uncomment if violet/orange still shows anywhere:
+  --color-accent-primary:                  var(--mono-text) !important;
+  --toolbox-background-gradient:           none !important;
+  */
+}
+
+
+/******************************************************************************
+ * CORNERS
+ * Nova's default rounding everywhere, except tabs.
+ * (Tab corners also apply to the tab strip's scroll arrows.)
+ ******************************************************************************/
+
+:root {
+  --tab-border-radius: 8px !important; /* Nova default: 24px */
+}

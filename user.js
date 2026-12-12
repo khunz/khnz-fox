@@ -1,5 +1,5 @@
 /******************************************************************************
- * firefox-config: user.js
+ * khunz-fox: user.js
  * https://github.com/khunz/khunz-fox
  *
  * Preferences Firefox reapplies on every startup. Anything set here overrides
@@ -41,6 +41,8 @@ user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
 /*** APPEARANCE & UI **********************************************************/
 user_pref("_user.js.parrot", "APPEARANCE: failed here");
 
+// Base theme: Firefox's built-in Dark; colours are overridden in userChrome.css [own]
+user_pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
 // Skip the about:config warning page [A]
 user_pref("browser.aboutConfig.showWarning", false);
 // Visited links look the same as unvisited ones (prevents history sniffing) [P] [A opt]
@@ -67,9 +69,6 @@ user_pref("media.videocontrols.picture-in-picture.video-toggle.has-used", true);
 user_pref("devtools.debugger.remote-enabled", false);
 // If remote debugging is on, only accept connections from this machine [P]
 user_pref("devtools.debugger.force-local", true);
-
-// Base theme: Firefox's built-in Dark; colours are overridden in userChrome.css [own]
-user_pref("extensions.activeThemeID", "firefox-compact-dark@mozilla.org");
 
 /*** TABS & WINDOWS ***********************************************************/
 user_pref("_user.js.parrot", "TABS: failed here");

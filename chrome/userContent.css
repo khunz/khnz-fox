@@ -1,0 +1,28 @@
+/******************************************************************************
+ * khunz-fox: userContent.css
+ * https://github.com/khunz/khunz-fox
+ *
+ * Styles pages displayed inside tabs. Here it only colours blank pages to
+ * match the dark theme in userChrome.css (#121212, the tab strip colour).
+ * Read only at startup: quit fully (Cmd+Q) and relaunch after editing.
+ *
+ * LICENSE: MIT (see LICENSE)
+ ******************************************************************************/
+
+/* New tab, home page and blank-tab page */
+@-moz-document url("about:newtab"),
+               url("about:home"),
+               url("chrome://browser/content/blanktab.html") {
+  html, body {
+    background-color: #121212 !important;
+  }
+}
+
+/* about:blank. Websites also use about:blank inside embedded frames (some
+ * text editors and widgets), so this only applies when the page is empty.
+ * If an embedded editor on a site turns dark and unreadable, delete this block. */
+@-moz-document url("about:blank") {
+  html:not(:has(body *)) {
+    background-color: #121212 !important;
+  }
+}
