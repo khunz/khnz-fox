@@ -1,6 +1,6 @@
 /******************************************************************************
- * khunz-fox: user.js
- * https://github.com/khunz/khunz-fox
+ * khnz-fox: user.js
+ * https://github.com/khunz/khnz-fox
  *
  * Preferences Firefox reapplies on every startup. Anything set here overrides
  * changes made in Settings or about:config after the next restart. To change
