@@ -1,5 +1,5 @@
 /******************************************************************************
- * khunz-fox: optional toolbar layout
+ * khnz-fox: optional toolbar layout
  *
  * NOT loaded automatically. This is applied once, not on every startup, so
  * you can still rearrange your toolbar afterwards. See "Optional: toolbar
