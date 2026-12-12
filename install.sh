@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
-# khunz-fox installer
-# https://github.com/khunz/khunz-fox
+# khnz-fox installer
+# https://github.com/khunz/khnz-fox
 #
 # Copies user.js and chrome/ into a Firefox profile you choose.
 # Anything already there is renamed with a timestamp, never overwritten.
